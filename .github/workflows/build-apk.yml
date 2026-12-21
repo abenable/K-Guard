@@ -67,6 +67,7 @@ jobs:
           name: K-Guard-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          retention-days: 7
 
       - name: Upload release APK (signed)
         uses: actions/upload-artifact@v4
@@ -74,6 +75,7 @@ jobs:
           name: K-Guard-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+          retention-days: 7
 
   # A version tag (v…) publishes the signed release APK as a GitHub Release.
   release:
